@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>寿命的弧线：一部数据驱动的人口历史之旅</title>
+    <link rel="stylesheet" href="src/css/styles.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">人类人口历史之旅</h1>
+            <ul class="nav-menu">
+                <li><a href="#intro" class="nav-link">引言</a></li>
+                <li><a href="#chapter1" class="nav-link">漫长停滞</a></li>
+                <li><a href="#chapter2" class="nav-link">西方崛起</a></li>
+                <li><a href="#chapter3" class="nav-link">换了人间</a></li>
+                <li><a href="#chapter4" class="nav-link">改革韧性</a></li>
+                <li><a href="#chapter5" class="nav-link">新时代</a></li>
+                <li><a href="#conclusion" class="nav-link">结论</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 首页/引言：生命标尺 -->
+    <section id="intro" class="intro-section">
+        <div class="intro-content">
+            <div class="intro-text">
+                <h1 class="main-title">生命，丈量文明的终极标尺</h1>
+                <h2 class="sub-title">五百年长夜，百年曙光</h2>
+                <p class="intro-description">
+                    从1543年到今天，人类预期寿命的演进轨迹见证了文明的每一次跃升。
+                    这是一部用数据书写的史诗，记录着人类与死神的较量，
+                    更是一面镜子，映照出不同制度、不同道路的优劣得失。
+                </p>
+            </div>
+            <div class="chart-container">
+                <div id="intro-chart" class="intro-chart"></div>
+                <div class="chart-legend">
+                    <div class="legend-item">
+                        <span class="legend-color global"></span>
+                        <span class="legend-text">全球平均预期寿命</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第一章：漫长的停滞（1800年以前） -->
+    <section id="chapter1" class="chapter-section">
+        <div class="chapter-header">
+            <h2 class="chapter-title">第一章：漫长的停滞——困于樊笼的世界</h2>
+            <p class="chapter-subtitle">十九世纪以前的人类生存困境</p>
+        </div>
+        
+        <div class="chapter-content">
+            <div class="chapter-narrative">
+                <h4 class="narrative-subtitle">前现代的脆弱平衡</h4>
+
+                <div class="intro-paragraph">
+                    <p class="highlight-text">在工业革命的曙光照亮欧洲大陆之前，人类社会普遍处于一种高出生率、高死亡率的脆弱平衡之中。</p>
+                    <p class="detail-text">无论是在东方还是西方，生命都如风中残烛，短暂而飘摇。这一时期的核心特征不仅在于人均预期寿命的低下，更在于其极端的波动性，反映了前现代社会抵御风险能力的匮乏。</p>
+                </div>
+
+                <div class="intro-paragraph">
+                    <p class="highlight-text">历史数据显示，从16世纪到18世纪末，欧洲的人均预期寿命长期在30至40岁之间徘徊。</p>
+                    <p class="detail-text">来自英国的数据为我们提供了更为生动的证据：在长达两个半世纪的时间里（1543-1800年），其人均预期寿命几乎没有实现趋势性的增长。甚至出现了多次剧烈的断崖式下跌，例如：1558年英国的人均预期寿命骤降至约22岁，1728年也仅有约25岁。</p>
+                </div>
+
+                <div class="intro-paragraph">
+                    <p class="highlight-text">这种普遍的脆弱性构成了人类历史的共同底色。</p>
+                    <p class="detail-text">在现代国家治理体系诞生和现代医学体系完善之前，无论哪个文明都难以摆脱命运的枷锁。只有深刻理解时代的共同困境，才能领会其历史意义。正是从这片共同的生存泥潭中，不同文明走上了迥异的发展道路。</p>
+                </div>
+            </div>
+
+            <div class="chapter-chart sticky-chart">
+                <div id="chapter1-chart" class="chart"></div>
+                <div class="chart-legend">
+                    <div class="legend-item">
+                        <span class="legend-color global"></span>
+                        <span class="legend-text">英国：预期寿命（1543-1800）</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第二章：西方的崛起（约1800-1949年） -->
+    <section id="chapter2" class="chapter-section">
+        <div class="chapter-header">
+            <h2 class="chapter-title">第二章：西方的崛起</h2>
+            <p class="chapter-subtitle">1800-1949年：现代性的光明与阴影</p>
+        </div>
+
+        <!-- 2.1 工业化的双刃剑 -->
+        <div class="subsection">
+            <h3>工业化的双刃剑</h3>
+            <div class="industrial-intro">
+                <div class="intro-paragraph">
+                    <p class="highlight-text">19世纪初，工业革命如火如荼，但预期寿命的提升却相对滞后。</p>
+                    <p class="detail-text">机器轰鸣的背后，是工人阶级恶劣的生存环境。工业化无疑是推动西方人均寿命提升的根本动力。机械化农业带来了更充足的粮食，改善了长期困扰人类的营养问题；城市化进程催生了现代公共卫生体系的建立，洁净的饮用水和排污系统的普及，有效遏制了霍乱、伤寒等烈性传染病的传播 。然而，这一进步的代价是高昂且痛苦的。</p>
+                </div>
+                <div class="intro-paragraph">
+                    <p class="highlight-text">直到19世纪中后期，随着公共卫生意识的觉醒和劳工权益的改善，</p>
+                    <p class="detail-text">在工业革命的早期阶段（约1760-1850年），进步的成果并未普惠大众。恰恰相反，大量涌入城市的工人阶级面临的是极其恶劣的居住环境、长时间的劳作和严重的工业污染。弗里德里希·恩格斯在其著作中描绘了当时工人阶级的悲惨境遇，童工、过劳和健康状况的恶化是普遍现象 。数据也印证了这一点：在1760至1800年间，尽管英国的经济总量在增长，但工人的实际工资却在下降，而人均寿命的增长在1800年后一度陷入停滞 。直到19世纪下半叶，随着相关法规的完善和公共卫生投资的增加，工业化的正面效应才逐渐显现，推动人均寿命稳步提升。</p>
+                </div>
+            </div>
+            
+            <!-- 英国工业化进程图表 -->
+            <div class="chart-container">
+                <div id="uk-industrial-chart" class="chart"></div>
+            </div>
+        </div>
+
+        <!-- 2.2 科学的曙光 -->
+        <div class="subsection">
+            <div class="science-breakthrough">
+                <h3>科学的曙光</h3>
+                <div class="breakthrough-grid">
+                    <div class="breakthrough-item">
+                        <div class="breakthrough-icon">🧬</div>
+                        <h4>抗生素革命</h4>
+                        <p>从20世纪30年代磺胺类药物（如百浪多息）的问世，到40年代青霉素的大规模生产，人类首次获得了能够有效对抗细菌感染的利器。据估算，抗生素的广泛使用将人类的平均寿命延长了超过20年。据估算，抗生素的广泛使用将人类的平均寿命延长了超过20年。</p>
+                    </div>
+                    <div class="breakthrough-item">
+                        <div class="breakthrough-icon">🌾</div>
+                        <h4>绿色革命</h4>
+                        <p>农业技术的进步解决了困扰人类千年的饥饿问题，通过培育高产品种，大幅提高了全球粮食产量，进一步巩固了营养改善的成果，尤其在降低婴幼儿死亡率方面成效显著 。</p>
+                    </div>
+                    <div class="breakthrough-item">
+                        <div class="breakthrough-icon">🏥</div>
+                        <h4>现代医学</h4>
+                        <p>得益于疫苗的普及、外科手术技术的精进，以及公共卫生和抗生素的发展，人类成功控制了众多曾致命的传染病与创伤，使得全球平均死亡率显著下降，人均寿命得以大幅延长。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2.3 现代性的灾难 -->
+        <div class="subsection">
+            <h3>现代性的灾难</h3>
+            <div class="disaster-intro">
+                <div class="intro-paragraph">
+                    <p class="highlight-text">然而，现代性也带来了前所未有的灾难。</p>
+                    <p class="detail-text">1918年的“西班牙流感”是一场现代性催生的灾难。第一次世界大战期间，大规模的军队调动和拥挤的兵营为病毒的全球传播创造了完美条件 。这场疫情在全球范围内造成了数千万甚至可能高达一亿人的死亡，远超一战本身的伤亡人数 。其最独特的特征是，死亡率最高的并非传统意义上的老弱妇孺，而是20至40岁的青壮年 。这场疫情对全球人均寿命造成了毁灭性打击，例如在美国，仅1918年一年，人均预期寿命就暴跌了12年之多 。</p>
+                </div>
+                <div class="intro-paragraph">
+                    <p class="highlight-text">两次世界大战更是给人类文明带来了深重创伤。</p>
+                    <p class="detail-text">两次世界大战本身，不仅造成了巨大的直接伤亡，其对参战士兵的长期健康影响也极为深远。研究表明，经历过战斗、尤其是太平洋战区残酷战斗的二战老兵，其在战后的死亡风险显著高于普通人，更容易罹患心血管疾病和创伤后应激障碍（PTSD），这些都对其寿命构成了持续的威胁 。</p>
+                </div>
+            </div>
+            
+            <!-- 灾难影响图表 -->
+            <div class="chart-container">
+                <div id="disaster-impact-chart" class="chart"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第三章：换了人间（1949-1978年） -->
+    <section id="chapter3" class="chapter-section">
+        <div class="chapter-header">
+            <h2 class="chapter-title china-red-title">第三章：换了人间</h2>
+            <p class="chapter-subtitle">1949-1978年：中国的健康革命</p>
+        </div>
+
+        <!-- 章节引言已移除 -->
+
+        <!-- 3.1 苦难的基石 -->
+        <div class="subsection">
+            <h3>苦难的基石</h3>
+            
+            <div class="section-narrative">
+                <h4 class="narrative-subtitle">一个民族的健康底线</h4>
+                <p>
+                    要理解新中国成就的伟大，必须首先清晰地认识其起点。1949年的中国，是一个经历了百年战乱、积贫积弱的国家。彼时的中国人均预期寿命，是一个令人心碎的数字。综合多方历史研究和估算，这一数字仅在35岁至41岁之间。这意味着，一个在1949年出生的中国人，其生命的平均长度，与几百年前工业革命尚未发生的欧洲相差无几。在当时的世界版图中，中国的健康水平无疑处于最底层。
+                </p>
+                
+                
+            </div>
+            
+            <div class="comparison-chart-container">
+                <div id="chapter3-1-chart" class="chart"></div>
+                <p class="chart-description">1949年，新中国成立时的预期寿命对比</p>
+            </div>
+        </div>
+
+        <!-- 3.2 人民的健康革命 -->
+        <div class="subsection">
+            <h3>人民的健康革命</h3>
+            
+            <div class="section-narrative">
+                <h4 class="narrative-subtitle">一种全新的发展模式</h4>
+                <p>
+                    面对如此严峻的局面，新中国没有选择等待经济发展到一定水平再反哺公共卫生的传统路径，而是以强大的政治决心和无与伦比的社会组织能力，发动了一场"人民健康革命"。这一模式的核心，是以低成本、广覆盖、预防为主的方针，向长期威胁中国人民健康的顽疾宣战。
+                </p>
+                
+                <p>
+                    从20世纪50年代开始，全国范围内掀起了轰轰烈烈的"爱国卫生运动"。通过"除四害"（最初为老鼠、麻雀、苍蝇、蚊子）、改水改厕、处理人畜粪便等群众性运动，极大地改善了城乡的环境卫生，从源头上切断了疾病的传播链条。这些看似简单的举措，在当时的技术和经济条件下，却是对抗传染病最有效的方式。
+                </p>
+                
+                <p>
+                    与此同时，国家集中力量对天花、霍乱、鼠疫、伤寒等烈性传染病进行全面防治，在短时间内基本消灭或控制了这些肆虐千年的瘟疫。针对血吸虫病等地方性流行病，也通过大规模的社会动员，开展了灭螺等防治工作，取得了显著成效。
+                </p>
+                
+                <p>
+                    在医疗服务体系建设上，中国更是创造性地发展出"赤脚医生"制度。通过对农民进行短期医疗培训，让他们回到自己的村庄，为乡亲们提供基本的医疗和预防保健服务。这支不脱产的农村医疗队伍，如毛细血管般将现代医药和卫生知识输送到最偏远的角落，解决了数亿农民看病难的问题。这一创举，被世界银行和世界卫生组织誉为"以有限资源实现全民健康覆盖的杰出典范"，为广大发展中国家提供了宝贵的经验。
+                </p>
+            </div>
+            
+            <div class="health-revolution">
+                <div class="revolution-grid">
+                    <div class="revolution-item">
+                        <div class="revolution-icon">🧹</div>
+                        <h4>爱国卫生运动</h4>
+                        <p>全民动员，改善环境卫生，消除疾病传播源</p>
+                    </div>
+                    <div class="revolution-item">
+                        <div class="revolution-icon">👨‍⚕️</div>
+                        <h4>赤脚医生</h4>
+                        <p>将医疗服务送到最偏远的农村，实现医疗资源的公平分配</p>
+                    </div>
+                    <div class="revolution-item">
+                        <div class="revolution-icon">💉</div>
+                        <h4>疾病防控</h4>
+                        <p>成功消灭天花、血吸虫病等传染性疾病</p>
+                    </div>
+                    <div class="revolution-item">
+                        <div class="revolution-icon">👶</div>
+                        <h4>妇幼保健</h4>
+                        <p>大幅降低婴儿死亡率和孕产妇死亡率</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3.3 伟大的加速 -->
+        <div class="subsection">
+            <h3>伟大的加速</h3>
+            <div class="acceleration-comparison">
+                <div class="comparison-charts">
+                    <div class="comparison-item">
+                        <h4>英国工业革命</h4>
+                        <div id="uk-revolution-chart" class="small-chart"></div>
+                        <div class="growth-rate">年均增长：0.055年</div>
+                    </div>
+                    <div class="vs-indicator">VS</div>
+                    <div class="comparison-item highlight">
+                        <h4>中国健康革命</h4>
+                        <div id="china-revolution-chart" class="small-chart"></div>
+                        <div class="growth-rate china">年均增长：0.863年</div>
+                    </div>
+                </div>
+                <p class="comparison-conclusion">
+                    在短短30年间，中国人均预期寿命的增长速度是英国工业革命时期的15倍以上！
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第四章：改革与韧性（1978-2012年） -->
+    <section id="chapter4" class="chapter-section">
+        <div class="chapter-header">
+            <h2 class="chapter-title china-red-title">第四章：改革、韧性与财富增长</h2>
+            <p class="chapter-subtitle">1978-2012年：经济腾飞中的健康红利</p>
+        </div>
+
+        <div class="reform-content">
+            <!-- 4.1 增长与健康红利 -->
+            <div class="subsection">
+                <h3>经济增长与健康红利</h3>
+                <div id="growth-health-chart" class="chart"></div>
+                
+                <div class="chapter-narrative">
+                    <div class="narrative-section">
+                        <p class="narrative-intro">
+                            1978年，改革开放的春风吹遍神州大地，中国开启了以经济建设为中心的新的历史时期。这一阶段，中国的人均预期寿命延续了上升的势头，并在经济高速增长的驱动下，稳步向发达国家水平迈进。然而，本章将以一种更为审慎和辩证的视角，剖析这一时期的复杂性。它既是财富增长带来健康红利的"收获期"，也是旧有医疗体系转型、市场化改革带来新挑战的"探索期"。这一过程充分展现了中国治理体系的韧性与自我完善能力。
+                        </p>
+                    </div>
+                    
+                    <div class="narrative-section">
+                        <h4 class="narrative-subtitle">经济腾飞的健康红利</h4>
+                        <p>
+                            改革开放带来了中国经济的腾飞，人民生活水平的显著提高，为健康事业的发展注入了强大的物质基础。更多的财政收入意味着可以投入更多资源用于建设现代化的医院、引进先进的医疗设备和技术、以及支持医学科研。家庭收入的增加，则直接转化为更好的营养、更优的居住条件和更强的医疗支付能力。
+                        </p>
+                        
+                        <p>
+                            在这一宏观背景下，中国的人均预期寿命继续稳步攀升。从1978年的约66岁，增长至2012年的约75.4岁，34年间增加了近10年。虽然增长速度相较于建国初期有所放缓——这符合人口健康转型的普遍规律，即在寿命达到较高水平后，每提升一年的难度都会指数级增加——但其追赶的步伐依然矫健。
+                        </p>
+                    </div>
+                    
+                    <div class="narrative-section">
+                        <h4 class="narrative-subtitle">转型中的挑战与反思</h4>
+                        <p>
+                            然而，经济转型并非没有代价。伴随着计划经济向市场经济的过渡，原有的公共卫生和医疗保障体系也经历了深刻的变革。在农村，以集体经济为基础的合作医疗制度（赤脚医生体系的制度载体）逐渐解体；在城市，医疗机构被推向市场，在政府财政支持相对不足的情况下，开始追求利润以维持运营。
+                        </p>
+                        
+                        <p>
+                            这一系列变革在一定程度上激发了医疗体系的活力，但也带来了一些新的问题。医疗费用的快速上涨，使得"看病贵、看病难"成为一段时间内困扰民众的社会痛点。城乡之间、地区之间的医疗资源不均衡问题也日益凸出。数据显示，尽管整体寿命在增长，但地区间的差距却有扩大的趋势，东部沿海地区的健康水平显著优于西部内陆地区。
+                        </p>
+                        
+                        <p>
+                            这种对改革时期挑战的坦诚呈现，非但不会削弱叙事的说服力，反而会增强其思想深度和可信度。它表明，单纯依靠经济增长和市场机制，并不能自动解决所有公共卫生问题，甚至可能加剧某些不平等。一个负责任的政府，必须在发展过程中不断进行审视和调整。
+                        </p>
+                    </div>
+                    
+                    <div class="narrative-section">
+                        <h4 class="narrative-subtitle">新医改：韧性与自我完善</h4>
+                        <p>
+                            正是基于对这些挑战的深刻认识，中国政府在进入21世纪后，开始重新加强国家在医疗卫生领域的主导作用。2009年新一轮医药卫生体制改革的全面启动。这项改革明确了"把基本医疗卫生制度作为公共产品向全民提供"的核心理念，旨在重建一个覆盖全民的、公平可及的医疗保障体系。改革的核心举措包括：大规模扩大基本医疗保险的覆盖面（包括城镇职工、城镇居民和新农合三大体系），建立国家基本药物制度，加强基层医疗卫生服务体系建设等。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4.2 医疗支出结构变化 -->
+            <div class="subsection">
+                <h3>医疗支出结构的变迁</h3>
+                <div id="spending-chart" class="chart"></div>
+                <p class="chart-description">
+                    改革开放初期医疗市场化进程中，个人支出比例一度上升，
+                    直到2009年新医改启动，政府和社会保障投入重新加大，
+                    个人负担明显下降。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第五章：新时代（2012年至今） -->
+    <section id="chapter5" class="chapter-section">
+        <div class="chapter-header">
+            <h2 class="chapter-title china-red-title">第五章：新时代</h2>
+            <p class="chapter-subtitle">2012年至今：健康中国的宏伟蓝图</p>
+        </div>
+
+        <!-- 第五章总体描述 -->
+        <!-- 第五章总体描述已移除 -->
+
+        <div class="new-era-content">
+            <!-- 5.1 健康中国2030 -->
+            <div class="subsection">
+                <h3>健康中国2030</h3>
+                
+                <!-- 5.1节描述 -->
+                <div class="section-narrative">
+                    <h4 class="narrative-subtitle">一份国民福祉的宏伟蓝图</h4>
+                    <p>2016年，中共中央、国务院印发了《"健康中国2030"规划纲要》，这不仅是一份卫生健康领域的专项规划，更是一份将健康融入所有政策（Health in All Policies）的国家级战略蓝图。该纲要明确提出，到2030年，中国人均预期寿命要达到79岁，并要显著降低重大慢性病导致的过早死亡率。</p>
+                    <p>"健康中国2030"战略的深刻性在于其全面性和前瞻性。它超越了传统的"治病"思维，转向以"人民健康为中心"的"大健康"理念。其内容涵盖了从健康生活方式的普及、公共卫生服务的优化，到医疗保障体系的完善、健康产业的发展，乃至生态环境的治理和食品药品安全的保障等方方面面。</p>
+                    <p>例如，纲要明确提出要将吸烟率从26.6%降低到20%，以此作为实现降低慢性病死亡率目标的关键路径。此外，通过发展远程医疗、人工智能辅助诊断等数字技术，着力解决农村和偏远地区医疗资源不足的难题，体现了对健康公平性的高度重视。这一顶层设计的出台，标志着中国的健康治理进入了一个更加系统化、精细化和现代化的新阶段。</p>
+                </div>
+                
+                <div class="goals-dashboard">
+                    <div class="goal-item">
+                        <div class="goal-progress">
+                            <div class="progress-circle" data-progress="95">
+                                <span class="progress-text">95%</span>
+                            </div>
+                        </div>
+                        <h4>预期寿命目标</h4>
+                        <p>目标79岁，当前78.1岁</p>
+                    </div>
+                    <div class="goal-item">
+                        <div class="goal-progress">
+                            <div class="progress-circle" data-progress="78">
+                                <span class="progress-text">78%</span>
+                            </div>
+                        </div>
+                        <h4>慢性病死亡率</h4>
+                        <p>目标下降30%，已下降23%</p>
+                    </div>
+                    <div class="goal-item">
+                        <div class="goal-progress">
+                            <div class="progress-circle" data-progress="92">
+                                <span class="progress-text">92%</span>
+                            </div>
+                        </div>
+                        <h4>健康素养水平</h4>
+                        <p>目标30%，当前27.6%</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5.2 精准扶贫的健康红利 -->
+            <div class="subsection">
+                <h3>精准扶贫的健康红利</h3>
+                
+                <!-- 5.2节描述 -->
+                <div class="section-narrative">
+                    <h4 class="narrative-subtitle">一项史无前例的公共卫生干预</h4>
+                    <p>新时代中国最伟大的成就之一，是完成了消除绝对贫困的历史性任务。本节将提出一个独到而有力的论点：中国的精准扶贫攻坚战，不仅是一场深刻的社会经济变革，其本身也是人类历史上规模最大、最有效的公共卫生干预行动之一。</p>
+                    <p>贫困与疾病往往互为因果。恶劣的居住环境、不洁的饮用水、营养不良以及因贫无法及时就医，是导致贫困人口健康状况不佳的主要原因。中国的精准扶贫战略，通过产业发展、易地搬迁、生态补偿、发展教育和健康扶贫等多措并举，从根本上改善了贫困人口的生存环境和发展条件。其中，"健康扶贫"政策通过为贫困人口提供更高比例的医保报销、大病专项救治等，有效解决了"因病致贫、因病返贫"的难题。</p>
+                    <p>研究表明，精准扶贫政策的实施，与贫困农村居民健康状况的改善和健康不公平程度的降低有着显著的正相关关系。当一个国家将数亿人从绝对贫困中解放出来，为他们提供了安全的住房、洁净的水、充足的食物和基本的医疗保障时，其带来的健康效益是任何单一的医疗项目都无法比拟的。这一论述将中国的两大标志性成就——脱贫攻坚与健康中国——有机地联系起来，深刻体现了中国特色社会主义制度在集中力量办大事、系统性解决复杂社会问题上的巨大优越性。</p>
+                </div>
+                
+                <div id="poverty-trend-chart" class="chart"></div>
+                <p class="chart-description">2010年标准下农村贫困人口与发生率（2010—2020）</p>
+                <!-- 贫困县地图与说明已移除 -->
+            </div>
+
+            <!-- 5.3 最终的答卷 -->
+            <div class="subsection">
+                <h3>最终的答卷</h3>
+                
+                <!-- 5.3节描述 -->
+                <div class="section-narrative">
+                    <h4 class="narrative-subtitle">应对现代挑战，引领全球健康治理</h4>
+                    <p>随着人均寿命的延长和生活方式的改变，中国也面临着与发达国家类似的"双重疾病负担"——即传统传染病尚未完全根除，同时由高血压、糖尿病、癌症等构成的慢性非传染性疾病已成为主要的健康威胁。此外，工业化和城市化进程带来的环境污染，也成为影响国民健康的重要因素。</p>
+                    <p>面对这些新时代的挑战，中国的应对是积极而有力的。一方面，通过"国家基本公共卫生服务项目"等机制，加强对慢性病的基层筛查、干预和管理；另一方面，以前所未有的决心和力度向环境污染宣战。自2012年以来，中国的单位GDP能耗和二氧化碳排放量显著下降，PM2.5平均浓度降低了27.5%，重污染天数减少了50%以上，空气质量得到明显改善。</p>
+                    <p>在应对全球性健康挑战方面，中国也日益展现出大国担当。过去六十余年，中国累计向全球76个国家和地区派出了3万名医疗队员，为当地民众提供了近3亿人次的诊疗服务。在抗击新冠肺炎疫情的斗争中，中国及时分享信息和经验，向世界各国提供医疗物资，并率先承诺将疫苗作为全球公共产品。2021年，世界卫生组织正式宣布中国获得消除疟疾认证，这是中国对全球公共卫生事业的又一重大贡献。</p>
+                </div>
+                
+                <div class="final-dashboard">
+                    <div class="comparison-selector">
+                        <label for="comparison-select">选择对比对象：</label>
+                        <select id="comparison-select">
+                            <option value="world">世界平均</option>
+                            <option value="usa">美国</option>
+                            <option value="high-income">高收入国家平均</option>
+                        </select>
+                    </div>
+
+                    <div class="dashboard-grid" style="grid-template-columns: 1fr;">
+                        <div class="dashboard-item large">
+                            <h4>当前预期寿命对比与数据解读</h4>
+                            <div class="big-numbers">
+                                <div class="number-item china">
+                                    <span class="country">中国</span>
+                                    <span class="number" id="china-current">78.1</span>
+                                    <span class="unit">岁</span>
+                                </div>
+                                <div class="number-item comparison">
+                                    <span class="country" id="comparison-country">世界平均</span>
+                                    <span class="number" id="comparison-current">71.9</span>
+                                    <span class="unit">岁</span>
+                                </div>
+                            </div>
+                            <div id="conclusion-text" class="conclusion-text">
+                                2023年，中国人均预期寿命已超越世界平均水平6.2年，
+                                这一成就在人类历史上前所未有。
+                            </div>
+                        </div>
+
+                        <div class="dashboard-item large">
+                            <h4>增长趋势对比</h4>
+                            <div id="trend-chart" class="small-chart"></div>
+                        </div>
+
+                        <div class="dashboard-item large">
+                            <h4>健康预期寿命</h4>
+                            <div id="hale-chart" class="small-chart"></div>
+                        </div>
+
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 结论页：中国的旅程，人类的镜鉴 -->
+    <section id="conclusion" class="conclusion-section">
+        <div class="conclusion-content">
+            <h2 class="conclusion-title china-red-title">中国的旅程，人类的镜鉴</h2>
+            
+            <div class="final-chart-container">
+                <div id="final-comparison-chart" class="final-chart"></div>
+                <div class="chart-annotation">
+                    <p>红线：中国预期寿命轨迹（1949-2023）</p>
+                    <p>蓝线：全球平均预期寿命轨迹（1543-2023）</p>
+                </div>
+            </div>
+
+            <div class="conclusion-text">
+                <p class="conclusion-paragraph">
+                    从1949年的41岁到2023年的78岁，中国用74年时间走完了西方发达国家200多年的路程。
+                    这不仅仅是数字的跃升，更是制度优势的生动体现。
+                </p>
+                
+                <p class="conclusion-paragraph">
+                    中国的经验告诉世界：发展中国家完全可以在较短时间内实现人民健康水平的跨越式提升。
+                    关键在于坚持人民至上的发展理念，建立覆盖全民的基本医疗卫生制度。
+                </p>
+                
+                <p class="conclusion-paragraph">
+                    面向未来，中国正在为构建人类卫生健康共同体贡献智慧和力量。
+                    中国的今天，就是发展中国家的明天；中国的经验，就是人类的财富。
+                </p>
+            </div>
+
+            
+        </div>
+    </section>
+
+    <!-- JavaScript 文件 -->
+    <script src="src/js/main.js"></script>
+    <script src="src/js/charts.js"></script>
+    <script src="src/js/scrollytelling.js"></script>
+    <script src="src/js/uk_industrial_chart.js"></script>
+    <script src="src/js/disaster_impact_chart.js"></script>
+    
+    <!-- 页脚：数据来源 -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            数据来源：联合国、世界银行、中国国家年鉴
+        </div>
+    </footer>
+</body>
+</html>
