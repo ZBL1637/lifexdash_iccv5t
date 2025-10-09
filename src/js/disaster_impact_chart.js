@@ -1,6 +1,6 @@
-/**
- * 灾难影响图表 - 展示1918年西班牙流感和两次世界大战对各国预期寿命的影响
- * 显示各国寿命曲线上的显著凹陷，直观展示现代性灾难的破坏力
+﻿/**
+ * 灾难影响图表 - 展示1918年西班牙流感和两次世界大战对各国预期人口寿命的影响
+ * 显示各国人口寿命曲线上的显著凹陷，直观展示现代性灾难的破坏力
  */
 
 function createDisasterImpactChart() {
@@ -168,7 +168,7 @@ function createDisasterImpactChart() {
         .attr("fill", "black")
         .style("text-anchor", "middle")
         .style("font-size", "12px")
-        .text("预期寿命（年）");
+        .text("预期人口寿命（年）");
 
     // 按国家分组数据
     const countryData = d3.group(simulatedData, d => d.country);
@@ -259,7 +259,7 @@ function createDisasterImpactChart() {
         .style("font-size", "16px")
         .style("font-weight", "bold")
         .style("fill", "#333")
-        .text("现代性灾难对各国预期寿命的冲击");
+        .text("现代性灾难对各国预期人口寿命的冲击");
 
     // 添加副标题
     svg.append("text")

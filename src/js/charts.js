@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 图表绘制模块
  * 负责创建各种数据可视化图表
  */
@@ -63,7 +63,7 @@ function createChapter1Chart(container, data) {
         .style("text-anchor", "middle")
         .style("font-size", "12px")
         .style("fill", "#B87333")
-        .text("预期寿命（岁）");
+        .text("预期人口寿命（岁）");
     
     g.append("text")
         .attr("transform", `translate(${width / 2}, ${height + 40})`)
@@ -231,7 +231,7 @@ function createChapter2Chart(container, data) {
         .style("text-anchor", "middle")
         .style("font-size", "12px")
         .style("fill", "#B87333")
-        .text("预期寿命（岁）");
+        .text("预期人口寿命（岁）");
     
     g.append("text")
         .attr("transform", "rotate(90)")
@@ -264,7 +264,7 @@ function createChapter2Chart(container, data) {
         .attr("transform", `translate(${width - 150}, 20)`);
     
     const legendData = [
-        {label: '预期寿命', color: '#B87333', dash: false},
+        {label: '预期人口寿命', color: '#B87333', dash: false},
         {label: '工业化指数', color: '#556B2F', dash: true}
     ];
     
@@ -351,7 +351,7 @@ function createChapter3BarChart(container, data) {
         .style("text-anchor", "middle")
         .style("font-size", "12px")
         .style("fill", "#4E443B")
-        .text("预期寿命（岁）");
+        .text("预期人口寿命（岁）");
     
     // 添加条形图
     g.selectAll(".bar")
@@ -699,7 +699,7 @@ function createDashboard(container, data) {
     statsCard.append("h3")
         .style("margin", "0 0 15px 0")
         .style("color", "#4E443B")
-        .text("2023年预期寿命对比");
+        .text("2023年预期人口寿命对比");
     
     const chinaStats = statsCard.append("div")
         .attr("class", "china-stats");
@@ -752,7 +752,7 @@ function createDashboard(container, data) {
         .attr("id", "trend-chart")
         .style("height", "200px");
     
-    // 模块三：健康预期寿命
+    // 模块三：健康预期人口寿命
     const haleCard = dashboardContainer.append("div")
         .attr("class", "hale-card")
         .style("background", "#FFF8E7")
@@ -765,7 +765,7 @@ function createDashboard(container, data) {
         .style("margin", "0 0 15px 0")
         .style("color", "#4E443B")
         .style("text-align", "center")
-        .text("健康预期寿命对比");
+        .text("健康预期人口寿命对比");
     
     const haleChart = haleCard.append("div")
         .attr("id", "hale-chart")

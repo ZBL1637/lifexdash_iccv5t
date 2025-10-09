@@ -1,7 +1,7 @@
-/**
- * 英国工业化进程与人均寿命对比图表
- * 展示1760-1950年间英国的工业化指标与人均寿命变化
- * 包含煤炭产量、城市化率、人均寿命等关键指标
+﻿/**
+ * 英国工业化进程与人均人口寿命对比图表
+ * 展示1760-1950年间英国的工业化指标与人均人口寿命变化
+ * 包含煤炭产量、城市化率、人均人口寿命等关键指标
  */
 
 function createUKIndustrialChart(containerId) {
@@ -69,7 +69,7 @@ function createUKIndustrialChart(containerId) {
         .domain(d3.extent(data, d => d.year))
         .range([0, width]);
 
-    // 左侧Y轴：人均寿命
+    // 左侧Y轴：人均人口寿命
     const yScaleLeft = d3.scaleLinear()
         .domain([30, 75])
         .range([height, 0]);
@@ -139,7 +139,7 @@ function createUKIndustrialChart(containerId) {
     });
 
     // 绘制线条
-    // 人均寿命线（主要指标）
+    // 人均人口寿命线（主要指标）
     g.append("path")
         .datum(data)
         .attr("fill", "none")
@@ -215,7 +215,7 @@ function createUKIndustrialChart(containerId) {
         .attr("font-size", "14px")
         .text("年份");
 
-    // 左侧Y轴（人均寿命）
+    // 左侧Y轴（人均人口寿命）
     g.append("g")
         .call(d3.axisLeft(yScaleLeft))
         .append("text")
@@ -226,7 +226,7 @@ function createUKIndustrialChart(containerId) {
         .attr("text-anchor", "middle")
         .attr("font-size", "14px")
         .attr("font-weight", "bold")
-        .text("人均寿命（岁）");
+        .text("人均人口寿命（岁）");
 
     // 右侧Y轴（工业化指标）
     g.append("g")
@@ -247,7 +247,7 @@ function createUKIndustrialChart(containerId) {
         .attr("transform", `translate(20, 20)`);
 
     const legendData = [
-        { label: "人均寿命", color: "#e74c3c", style: "solid" },
+        { label: "人均人口寿命", color: "#e74c3c", style: "solid" },
         { label: "煤炭产量", color: "#34495e", style: "dashed" },
         { label: "城市化率", color: "#3498db", style: "dotted" }
     ];
@@ -306,7 +306,7 @@ function createUKIndustrialChart(containerId) {
                 .style("opacity", .9);
             
             let tooltipText = `年份: ${d.year}<br/>
-                              人均寿命: ${d.lifeExpectancy}岁<br/>
+                              人均人口寿命: ${d.lifeExpectancy}岁<br/>
                               煤炭产量: ${d.coalProduction}百万吨<br/>
                               城市化率: ${d.urbanization}%<br/>
                               时期: ${d.period}`;
@@ -333,7 +333,7 @@ function createUKIndustrialChart(containerId) {
         .attr("font-size", "16px")
         .attr("font-weight", "bold")
         .attr("fill", "#2c3e50")
-        .text("英国工业化进程与人均寿命变化对比图 (1760-1950)");
+        .text("英国工业化进程与人均人口寿命变化对比图 (1760-1950)");
 }
 
 /**

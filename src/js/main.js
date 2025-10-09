@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 主JavaScript文件 - 人类恒纪元数据新闻网站
  * 负责页面交互、动画效果和数据加载
  */
@@ -268,7 +268,7 @@ function createIntroChart(container, data) {
         .attr("x", -height / 2)
         .attr("fill", "#4E443B")
         .style("text-anchor", "middle")
-        .text("预期寿命（岁）");
+        .text("预期人口寿命（岁）");
     
     // 添加网格线
     g.append("g")
@@ -398,7 +398,7 @@ function createIntroChart(container, data) {
                 .attr('x2', cx);
 
             const valueFmt = d3.format('.1f')(dClosest[yField]);
-            showTooltip(event, `年份：${dClosest.Year}\n全球预期寿命：${valueFmt} 岁`);
+            showTooltip(event, `年份：${dClosest.Year}\n全球预期人口寿命：${valueFmt} 岁`);
         });
     
     // 启动动画
@@ -717,7 +717,7 @@ function createIndustrialChart(container) {
     const g = svg.append("g")
         .attr("transform", `translate(${margin.left},${margin.top})`);
     
-    // 左Y轴 - 寿命
+    // 左Y轴 - 人口寿命
     const yScaleLeft = d3.scaleLinear()
         .domain(d3.extent(ukData, d => d['Period life expectancy at birth']))
         .range([height, 0]);
@@ -750,7 +750,7 @@ function createIndustrialChart(container) {
         .attr("x", -height / 2)
         .attr("fill", "#B87333")
         .style("text-anchor", "middle")
-        .text("预期寿命（岁）");
+        .text("预期人口寿命（岁）");
     
     g.append("g")
         .attr("transform", `translate(${width},0)`)
@@ -763,7 +763,7 @@ function createIndustrialChart(container) {
         .style("text-anchor", "middle")
         .text("工业化指标");
     
-    // 添加寿命线
+    // 添加人口寿命线
     g.append("path")
         .datum(ukData)
         .attr("fill", "none")
@@ -928,7 +928,7 @@ function initChapter3Charts() {
 }
 
 /**
- * 创建苦难基石图表 - 1949年各国预期寿命对比
+ * 创建苦难基石图表 - 1949年各国预期人口寿命对比
  */
 function createFoundationChart(container) {
     // 1949年各国数据
@@ -1001,7 +1001,7 @@ function createFoundationChart(container) {
         .attr("transform", `translate(${width / 2}, ${height + 40})`)
         .style("text-anchor", "middle")
         .style("font-size", "12px")
-        .text("预期寿命（岁）");
+        .text("预期人口寿命（岁）");
     
     // 创建工具提示
     const tooltip = d3.select("body").append("div")
@@ -1043,7 +1043,7 @@ function createFoundationChart(container) {
             
             tooltip.html(`
                 <strong>${d.country}</strong><br/>
-                预期寿命: ${d.lifeExpectancy.toFixed(1)}岁<br/>
+                预期人口寿命: ${d.lifeExpectancy.toFixed(1)}岁<br/>
                 年份: 1949年
             `)
                 .style("left", (event.pageX + 10) + "px")
@@ -1302,7 +1302,7 @@ function createUKRevolutionChart(container) {
         .attr("dy", "1em")
         .style("text-anchor", "middle")
         .style("font-size", "12px")
-        .text("预期寿命（岁）");
+        .text("预期人口寿命（岁）");
     
     // 创建工具提示
     const tooltip = d3.select("body").append("div")
@@ -1368,7 +1368,7 @@ function createUKRevolutionChart(container) {
             tooltip.html(`
                 <strong>英国工业革命时期</strong><br/>
                 年份: ${d.year}年<br/>
-                预期寿命: ${d.lifeExpectancy.toFixed(1)}岁
+                预期人口寿命: ${d.lifeExpectancy.toFixed(1)}岁
             `)
                 .style("left", (event.pageX + 10) + "px")
                 .style("top", (event.pageY - 10) + "px");
@@ -1426,7 +1426,7 @@ function createUKRevolutionChart(container) {
             tooltip.html(`
                 <strong>英国工业革命时期</strong><br/>
                 年份: ${d.year}年<br/>
-                预期寿命: ${d.lifeExpectancy.toFixed(1)}岁
+                预期人口寿命: ${d.lifeExpectancy.toFixed(1)}岁
             `)
                 .style("left", (event.pageX + 10) + "px")
                 .style("top", (event.pageY - 10) + "px");
@@ -1517,7 +1517,7 @@ function createChinaRevolutionChart(container) {
         .attr("dy", "1em")
         .style("text-anchor", "middle")
         .style("font-size", "12px")
-        .text("预期寿命（岁）");
+        .text("预期人口寿命（岁）");
     
     // 创建工具提示
     const tooltip = d3.select("body").append("div")
@@ -1583,7 +1583,7 @@ function createChinaRevolutionChart(container) {
             tooltip.html(`
                 <strong>中国健康革命时期</strong><br/>
                 年份: ${d.year}年<br/>
-                预期寿命: ${d.lifeExpectancy.toFixed(1)}岁<br/>
+                预期人口寿命: ${d.lifeExpectancy.toFixed(1)}岁<br/>
                 <em>增长: ${d.year > 1949 ? '+' + (d.lifeExpectancy - chinaData[0].lifeExpectancy).toFixed(1) + '岁' : '基准年'}</em>
             `)
                 .style("left", (event.pageX + 10) + "px")
@@ -1642,7 +1642,7 @@ function createChinaRevolutionChart(container) {
             tooltip.html(`
                 <strong>中国健康革命时期</strong><br/>
                 年份: ${d.year}年<br/>
-                预期寿命: ${d.lifeExpectancy.toFixed(1)}岁<br/>
+                预期人口寿命: ${d.lifeExpectancy.toFixed(1)}岁<br/>
                 <em>增长: ${d.year > 1949 ? '+' + (d.lifeExpectancy - chinaData[0].lifeExpectancy).toFixed(1) + '岁' : '基准年'}</em>
             `)
                 .style("left", (event.pageX + 10) + "px")
@@ -1701,7 +1701,7 @@ function createChinaRevolutionChart(container) {
             tooltip.html(`
                 <strong>重要历史节点</strong><br/>
                 年份: ${d.year}年 (${eventText})<br/>
-                预期寿命: ${d.lifeExpectancy.toFixed(1)}岁<br/>
+                预期人口寿命: ${d.lifeExpectancy.toFixed(1)}岁<br/>
                 <em>相比1949年: ${d.year > 1949 ? '+' + (d.lifeExpectancy - chinaData[0].lifeExpectancy).toFixed(1) + '岁' : '基准年'}</em>
             `)
                 .style("left", (event.pageX + 10) + "px")
@@ -1777,7 +1777,7 @@ function createWorldMap(container) {
         .attr("width", width)
         .attr("height", height);
     
-    // 模拟世界各国预期寿命数据（1980-2012）
+    // 模拟世界各国预期人口寿命数据（1980-2012）
     const worldData = [
         {name: "中国", x: width * 0.7, y: height * 0.4, life1980: 67.8, life2012: 75.4, color: "#C8102E"},
         {name: "美国", x: width * 0.2, y: height * 0.3, life1980: 73.7, life2012: 78.8, color: "#4169E1"},
@@ -1849,12 +1849,12 @@ function createWorldMap(container) {
             .duration(500)
             .attr("r", d => {
                 const currentLife = d.life1980 + (d.life2012 - d.life1980) * (year - 1980) / 32;
-                // 根据预期寿命调整圆圈大小
+                // 根据预期人口寿命调整圆圈大小
                 return Math.max(8, Math.min(25, currentLife / 3));
             })
             .attr("opacity", d => {
                 const currentLife = d.life1980 + (d.life2012 - d.life1980) * (year - 1980) / 32;
-                // 根据预期寿命调整透明度
+                // 根据预期人口寿命调整透明度
                 return Math.max(0.5, Math.min(1, currentLife / 80));
             });
     }
@@ -1881,7 +1881,7 @@ function createWorldMap(container) {
         .style("font-size", "12px")
         .style("font-weight", "bold")
         .style("fill", "#4E443B")
-        .text("圆圈大小 = 预期寿命");
+        .text("圆圈大小 = 预期人口寿命");
     
     legend.append("text")
         .attr("x", 0)
@@ -1901,7 +1901,7 @@ function createGrowthHealthChart(container) {
     // 清空容器
     d3.select(container).selectAll("*").remove();
     
-    // 获取中国预期寿命数据（1978-2012）
+    // 获取中国预期人口寿命数据（1978-2012）
     const chinaLifeData = globalData.lifeExpectancy
         .filter(d => d.Entity === 'China' && d.Year >= 1978 && d.Year <= 2012)
         .map(d => ({
@@ -1923,7 +1923,7 @@ function createGrowthHealthChart(container) {
     }).filter(d => d !== null);
     
     if (combinedData.length === 0) {
-        console.warn('没有找到匹配的中国预期寿命和GDP数据');
+        console.warn('没有找到匹配的中国预期人口寿命和GDP数据');
         return;
     }
     
@@ -1954,7 +1954,7 @@ function createGrowthHealthChart(container) {
         .domain([1978, 2012])
         .range([0, width]);
     
-    // 左轴：预期寿命
+    // 左轴：预期人口寿命
     const yScaleLeft = d3.scaleLinear()
         .domain(d3.extent(combinedData, d => d.life))
         .nice()
@@ -2000,7 +2000,7 @@ function createGrowthHealthChart(container) {
         .style("text-anchor", "middle")
         .style("font-size", "12px")
         .style("fill", "#C8102E")
-        .text("预期寿命（岁）");
+        .text("预期人口寿命（岁）");
     
     g.append("text")
         .attr("transform", "rotate(-90)")
@@ -2030,7 +2030,7 @@ function createGrowthHealthChart(container) {
         .style("stroke-dasharray", "3,3")
         .style("opacity", 0.2);
     
-    // 添加预期寿命线条（带动画）
+    // 添加预期人口寿命线条（带动画）
     const lifePathElement = g.append("path")
         .datum(combinedData)
         .attr("fill", "none")
@@ -2138,7 +2138,7 @@ function createGrowthHealthChart(container) {
         .attr("transform", `translate(${width - 150}, 20)`);
     
     const legendItems = [
-        {label: "预期寿命", color: "#C8102E"},
+        {label: "预期人口寿命", color: "#C8102E"},
         {label: "人均GDP", color: "#4169E1"}
     ];
     
@@ -2191,7 +2191,7 @@ function createGrowthHealthChart(container) {
                     .style("opacity", .9);
                 tooltip.html(`
                     <strong>${year}年</strong><br/>
-                    预期寿命: ${dataPoint.life.toFixed(1)}岁<br/>
+                    预期人口寿命: ${dataPoint.life.toFixed(1)}岁<br/>
                     人均GDP: $${dataPoint.gdp.toLocaleString()}
                 `)
                     .style("left", (event.pageX + 10) + "px")
@@ -2544,7 +2544,7 @@ function initChapter5Charts() {
     // 最终仪表盘
     initFinalDashboard();
     
-    // 健康预期寿命图表（初始化为世界平均对比）
+    // 健康预期人口寿命图表（初始化为世界平均对比）
     createHALEChart();
     updateHALEChart('world');
 
@@ -2724,8 +2724,8 @@ function updateDashboard() {
         // 更新结论文字
         const difference = chinaLE - comparisonLE;
         const conclusionText = difference > 0 
-            ? `${latestYear}年，中国人均预期寿命已超越${comparisonName}${difference.toFixed(1)}岁`
-            : `${latestYear}年，中国人均预期寿命比${comparisonName}低${Math.abs(difference).toFixed(1)}岁`;
+            ? `${latestYear}年，中国人均预期人口寿命已超越${comparisonName}${difference.toFixed(1)}岁`
+            : `${latestYear}年，中国人均预期人口寿命比${comparisonName}低${Math.abs(difference).toFixed(1)}岁`;
         
         const conclusionElement = document.querySelector('#conclusion-text');
         if (conclusionElement) {
@@ -2911,13 +2911,13 @@ function updateTrendChart(comparison) {
 }
 
 /**
- * 创建健康预期寿命(HALE)图表
+ * 创建健康预期人口寿命(HALE)图表
  */
 function createHALEChart() {
     const container = document.querySelector('#hale-chart');
     if (!container) return;
     
-    // 模拟健康预期寿命数据
+    // 模拟健康预期人口寿命数据
     const haleData = [
         { year: 2000, china: 62.3, world: 58.1 },
         { year: 2005, china: 64.8, world: 59.2 },
@@ -3054,13 +3054,13 @@ function createHALEChart() {
 }
 
 /**
- * 更新健康预期寿命(HALE)图表，支持对比对象联动
+ * 更新健康预期人口寿命(HALE)图表，支持对比对象联动
  */
 function updateHALEChart(comparison) {
     const container = document.querySelector('#hale-chart');
     if (!container) return;
     
-    // 模拟健康预期寿命数据（2000-2019）
+    // 模拟健康预期人口寿命数据（2000-2019）
     const baseData = [
         { year: 2000, china: 62.3, world: 58.1 },
         { year: 2005, china: 64.8, world: 59.2 },

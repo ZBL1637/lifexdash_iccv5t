@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 滚动式叙事模块
  * 负责处理滚动触发的动画和图表更新
  */
@@ -43,13 +43,13 @@ class ScrollytellingManager {
                 id: 'step1',
                 title: '前现代的脆弱',
                 highlightYears: [1543, 1600],
-                description: '在工业革命之前，人类的预期寿命极其脆弱，常年徘徊在30-40岁之间。'
+                description: '在工业革命之前，人类的预期人口寿命极其脆弱，常年徘徊在30-40岁之间。'
             },
             {
                 id: 'step2', 
                 title: '瘟疫的阴影',
                 highlightYears: [1558, 1665],
-                description: '1558年的流感大流行和1665年的伦敦大瘟疫，让预期寿命急剧下降。',
+                description: '1558年的流感大流行和1665年的伦敦大瘟疫，让预期人口寿命急剧下降。',
                 events: [
                     {year: 1558, event: '流感大流行'},
                     {year: 1665, event: '伦敦大瘟疫'}
@@ -68,7 +68,7 @@ class ScrollytellingManager {
                 id: 'step4',
                 title: '缓慢的改善',
                 highlightYears: [1750, 1800],
-                description: '18世纪后期，随着农业技术的改进，预期寿命开始缓慢上升。'
+                description: '18世纪后期，随着农业技术的改进，预期人口寿命开始缓慢上升。'
             }
         ];
 
@@ -767,7 +767,7 @@ class ScrollytellingManager {
             .attr("dy", "1em")
             .style("text-anchor", "middle")
             .style("font-size", "12px")
-            .text("预期寿命（岁）");
+            .text("预期人口寿命（岁）");
 
         g.append("text")
             .attr("transform", `translate(${width / 2}, ${height + margin.bottom})`)
@@ -849,7 +849,7 @@ class ScrollytellingManager {
             .attr("dy", "1em")
             .style("text-anchor", "middle")
             .style("font-size", "12px")
-            .text("预期寿命（岁）");
+            .text("预期人口寿命（岁）");
 
         g.append("text")
             .attr("transform", `translate(${width / 2}, ${height + margin.bottom})`)
